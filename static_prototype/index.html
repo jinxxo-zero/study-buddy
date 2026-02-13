@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar glass">
+            <div class="logo">
+                <h1>Study Buddy</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="dashboard">
+                    <span class="icon">🏠</span> Dashboard
+                </li>
+                <li class="nav-item" data-target="reviewers">
+                    <span class="icon">📚</span> Reviewers
+                </li>
+                <li class="nav-item" data-target="flashcards">
+                    <span class="icon">🗂️</span> Flashcards
+                </li>
+                <li class="nav-item" data-target="quiz">
+                    <span class="icon">❓</span> Quiz
+                </li>
+                <li class="nav-item" data-target="timer">
+                    <span class="icon">⏱️</span> Timer
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <section id="dashboard" class="section active">
+                <div class="glass header">
+                    <h2>Welcome back!</h2>
+                    <p>Ready to focus and learn?</p>
+                </div>
+                <!-- Dashboard widgets will go here -->
+                <div class="grid-container">
+                    <div class="glass card">
+                        <h3>Quick Stats</h3>
+                        <p>Study time today: 0m</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reviewers" class="section">
+                <div class="glass header">
+                    <h2>Reviewers</h2>
+                    <button class="btn-primary" id="add-reviewer-btn">+ New Reviewer</button>
+                </div>
+                <div class="content-area" id="reviewers-list">
+                    <!-- Reviewers content -->
+                </div>
+                <div id="reviewer-form" class="glass form-overlay" style="display: none;">
+                    <h3>Add Reviewer Note</h3>
+                    <input type="text" id="reviewer-title" placeholder="Title">
+                    <textarea id="reviewer-content" placeholder="Content"></textarea>
+                    <button class="btn-primary" id="save-reviewer">Save</button>
+                    <button class="btn-secondary" id="cancel-reviewer">Cancel</button>
+                </div>
+            </section>
+
+            <section id="flashcards" class="section">
+                <div class="glass header">
+                    <h2>Flashcards</h2>
+                    <button class="btn-primary" id="add-flashcard-btn">+ New Card</button>
+                </div>
+                <div class="flashcard-container" id="flashcards-list">
+                    <!-- Flashcard elements -->
+                </div>
+                <div id="flashcard-form" class="glass form-overlay" style="display: none;">
+                    <h3>Add Flashcard</h3>
+                    <input type="text" id="flashcard-front" placeholder="Front (Question)">
+                    <textarea id="flashcard-back" placeholder="Back (Answer)"></textarea>
+                    <button class="btn-primary" id="save-flashcard">Save</button>
+                    <button class="btn-secondary" id="cancel-flashcard">Cancel</button>
+                </div>
+            </section>
+
+            <section id="quiz" class="section">
+                <div class="glass header">
+                    <h2>Quizzes</h2>
+                    <button class="btn-primary" id="start-quiz-btn">Start Sample Quiz</button>
+                </div>
+                <div class="quiz-container" id="quiz-area">
+                    <p>Click 'Start Sample Quiz' to begin.</p>
+                </div>
+            </section>
+
+            <section id="timer" class="section">
+                <div class="glass header">
+                    <h2>Pomodoro Timer</h2>
+                </div>
+                <div class="timer-container glass">
+                    <div class="timer-display">25:00</div>
+                    <div class="timer-controls">
+                        <button class="btn-control" id="start-timer">Start</button>
+                        <button class="btn-control" id="pause-timer">Pause</button>
+                        <button class="btn-control" id="reset-timer">Reset</button>
+                    </div>
+                    <div class="timer-modes">
+                        <button class="mode-btn active" data-time="25">Pomodoro</button>
+                        <button class="mode-btn" data-time="5">Short Break</button>
+                        <button class="mode-btn" data-time="15">Long Break</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
